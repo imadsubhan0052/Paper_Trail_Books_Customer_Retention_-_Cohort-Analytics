@@ -1,36 +1,33 @@
 # Paper Trail Books
 ## Customer Retention & Cohort Analytics
 
-### Internship Weak 1 Task | Part 1 & Part 2
+### Internship Weak 1 | Task1
 
 ---
 
 ## Project Overview
 
-This project focuses on defining the key performance indicators (KPIs) and designing the data structure required for customer retention and cohort analytics for a fictional bookstore, Paper Trail Books.
+Paper Trail Books is a customer analytics project focused on understanding customer purchasing behavior, sales performance, conversion funnels, and customer retention.
 
-The objective is to establish a standardized analytical framework for measuring customer purchasing behavior, revenue performance, repeat purchases, customer retention, and website funnel conversion.
+The project uses a synthetic e-commerce event dataset containing **10,000 records**, generated using Python. The dataset includes customer interactions throughout the purchasing journey, from website visits and product views to cart additions, checkout, and completed purchases.
 
-These documentation deliverables form the foundation for the subsequent dataset generation, data analysis, and dashboard development stages.
-
----
+A predefined customer retention pattern has been incorporated into the dataset to support cohort analysis and demonstrate how customer retention can vary between different customer groups.
 
 ## Project Objectives
 
-- Define business-focused KPIs for revenue, customer behavior, retention, and website funnel performance.
-- Establish standardized KPI definitions, calculation formulas, and measurement rules.
-- Design a structured data schema suitable for customer and product analytics.
-- Document field names, data types, descriptions, and data quality constraints.
-- Prepare a consistent foundation for generating a synthetic dataset of 10,000 rows.
-- Support future cohort retention and funnel analysis.
+- Define business KPIs for customer, revenue, funnel, and retention analysis.
+- Design a structured data dictionary and dataset schema.
+- Generate a reproducible synthetic dataset using Python.
+- Analyze customer purchasing behavior and repeat purchases.
+- Perform cohort-based customer retention analysis.
+- Identify conversion funnel performance and drop-off points.
+- Prepare the dataset for further analysis using SQL, Python, Tableau, or Power BI.
 
----
+## Project Deliverables
 
-## Deliverables
+### 1. KPI Definitions
 
-### Part 1: KPI Definitions
-
-A documented KPI framework covering the following analytical categories:
+Business metrics are defined across four major categories:
 
 **Revenue KPIs**
 - Total Revenue
@@ -55,155 +52,197 @@ A documented KPI framework covering the following analytical categories:
 - Funnel Drop-off Rate
 - Purchase Conversion Rate
 
-Each KPI includes its definition, calculation methodology, and business purpose.
+### 2. Data Dictionary & Schema Design
 
-### Part 2: Data Dictionary & Schema Design
+The dataset follows an event-level structure, where each row represents an individual customer interaction.
 
-The data dictionary defines the structure of the planned analytics dataset.
+The schema includes customer, session, event, product, and transaction-related attributes.
 
-It documents:
+Key fields include:
 
-- Field names
-- Data types
-- Field descriptions
-- Logical field groupings
-- Entity relationships
-- Primary and identifying keys
-- Data quality rules and constraints
-- Derived fields required for retention analysis
+| Column | Description |
+|---|---|
+| event_id | Unique identifier for each event |
+| customer_id | Customer identifier |
+| session_id | Session identifier |
+| event_timestamp | Date and time of event |
+| event_name | Type of customer interaction |
+| order_id | Order identifier for purchase events |
+| product_id | Product identifier |
+| product_name | Product name |
+| product_category | Product category |
+| quantity | Purchased quantity |
+| unit_price | Price per unit |
+| discount_rate | Discount percentage in decimal form |
+| gross_revenue | Revenue before discount |
+| net_revenue | Revenue after discount |
+| order_status | Order status |
+| acquisition_channel | Customer acquisition source |
+| region | Customer region |
 
-The proposed dataset follows an event-level structure, where each row represents a recorded customer event.
+### 3. Synthetic Dataset Generation
 
----
+The dataset is generated using Python with Pandas and NumPy.
 
-## Proposed Dataset Schema
+The generation script creates:
 
-The planned dataset is:
+- 10,000 event records
+- 700 synthetic customers
+- Customer sessions
+- Website visits
+- Product views
+- Add-to-cart events
+- Checkout events
+- Purchase events
+- Product and pricing information
+- Discounts and revenue calculations
+- Customer acquisition channels
+- Regional information
+- Repeat purchase behavior
+
+The generated data is saved as:
 
 `paper_trail_books_analytics.csv`
 
-### Core Fields
+## Customer Retention Pattern
 
-| Field | Data Type | Description |
+A planted retention pattern is included to make cohort analysis meaningful.
+
+Customers are assigned to monthly cohorts from January through August 2025.
+
+| Cohort Group | Months | Retention Pattern |
 |---|---|---|
-| event_id | String | Unique event identifier |
-| customer_id | String | Unique customer identifier |
-| session_id | String | Website session identifier |
-| event_timestamp | Datetime | Timestamp of the customer event |
-| event_name | String | Name of the activity performed |
-| order_id | String / Null | Transaction identifier when applicable |
-| product_id | String / Null | Product identifier |
-| product_name | String / Null | Product/book name |
-| product_category | String / Null | Product category |
-| quantity | Integer / Null | Units purchased |
-| unit_price | Float / Null | Unit price before discount |
-| discount_rate | Float / Null | Discount percentage stored as a decimal |
-| gross_revenue | Float / Null | Revenue before discount |
-| net_revenue | Float / Null | Revenue after discount |
-| order_status | String / Null | Transaction status |
-| acquisition_channel | String | Customer acquisition source |
-| region | String | Customer geographic region |
+| High Retention | January, March, May, July | Higher probability of repeat purchases |
+| Low Retention | February, April, June, August | Lower probability of repeat purchases |
 
----
+### Repeat Purchase Probabilities
 
-## Analytical Use Cases
+| Cohort Type | Month 1 | Month 2 | Month 3 |
+|---|---:|---:|---:|
+| High Retention | 75% | 60% | 50% |
+| Low Retention | 30% | 18% | 10% |
 
-The documented KPIs and schema are designed to support the following business analyses:
+These probabilities are used during dataset generation to simulate repeat purchasing behavior.
 
-1. Revenue and transaction performance analysis.
-2. Customer purchasing frequency and repeat purchase analysis.
-3. Monthly customer cohort creation.
-4. Customer retention measurement over subsequent months.
-5. Customer churn analysis within defined periods.
-6. Website funnel conversion analysis.
-7. Identification of funnel drop-off points.
-8. Comparison of retention behavior across customer cohorts.
+Actual retention percentages calculated from the dataset may differ from these probabilities because of random sampling.
 
----
+## Dataset Structure
 
-## Retention Analysis Approach
+The dataset contains the following customer journey events:
 
-Customers will be assigned to cohorts based on the month of their first completed purchase.
+1. Website Visit
+2. Product View
+3. Add to Cart
+4. Checkout
+5. Purchase
 
-Retention will be measured by tracking customers from each cohort who make purchases in subsequent calendar months.
+Each purchasing session follows the customer journey, while browsing sessions may contain only a subset of these events.
 
-The planned derived analytical fields include:
+## Data Quality & Validation
 
-- `first_purchase_date`
-- `cohort_month`
-- `purchase_month`
-- `cohort_index`
-- `retained_customer`
+The Python script includes validation checks to ensure:
 
-These fields will be calculated during the analysis stage rather than necessarily being included in the raw dataset.
-
----
-
-## Data Quality Standards
-
-The proposed dataset will follow these validation rules:
-
-- Event identifiers must be unique.
-- Customer and session identifiers must be consistently formatted.
-- Event timestamps must be valid datetime values.
-- Quantity must be a positive integer for completed purchases.
-- Prices and revenue values must not be negative.
-- Discount rates must be between 0 and 1.
-- Transaction records must contain appropriate order information.
-- Revenue calculations must be mathematically consistent.
-- Customer attributes must remain consistent across records belonging to the same customer.
-- Funnel metrics must be calculated using unique sessions to avoid double-counting.
-
----
-
-## Planned Dataset Generation
-
-The next stage of the project involves developing a Python script to generate a synthetic dataset containing 10,000 rows.
-
-The generated dataset will include customer events, transaction information, acquisition attributes, and website funnel activity.
-
-A planted customer retention pattern will be incorporated into the synthetic data to enable the identification and analysis of retention differences across cohorts.
-
-The dataset will be validated to ensure that the planted pattern is measurable and that the data follows the documented schema.
-
----
+- Exactly 10,000 rows are generated.
+- The dataset contains 17 columns.
+- Event IDs are unique.
+- Customer, session, and timestamp fields are populated.
+- Discount rates remain between 0 and 1.
+- Purchase quantities are positive.
+- Revenue values are non-negative.
+- Gross revenue is calculated correctly.
+- Net revenue is calculated after discounts.
+- Output data is sorted by event timestamp.
 
 ## Tools & Technologies
 
-- **Python:** Synthetic dataset generation and future data analysis.
-- **CSV:** Dataset storage and exchange format.
-- **Markdown:** KPI documentation and data dictionary.
-- **Power BI:** Planned visualization and dashboard development.
-- **SQL:** Planned analytical querying and KPI calculations.
+- Python
+- Pandas
+- NumPy
+- Jupyter Notebook
+- SQL
+- Tableau
+- Power BI
+- Git & GitHub
 
----
+## Repository Structure
+
+```text
+Paper-Trail-Books/
+│
+├── README.md
+├── generate_paper_trail_dataset.py
+├── paper_trail_books_analytics.csv
+│
+├── KPI_Definitions.md
+├── Data_Dictionary.md
+│
+└── requirements.txt
+```
+
+## How to Run the Project
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/your-username/Paper-Trail-Books.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Paper-Trail-Books
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install pandas numpy
+```
+
+Or install all dependencies through:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Dataset Generator
+
+```bash
+python generate_paper_trail_dataset.py
+```
+
+### 5. Generated Dataset
+
+The script automatically generates:
+
+```text
+paper_trail_books_analytics.csv
+```
+
+The dataset can then be imported into Python, SQL, Tableau, or Power BI for further analysis.
+
+## Future Work
+
+- Exploratory Data Analysis (EDA)
+- SQL-based business analysis
+- Customer cohort retention analysis
+- Revenue and purchasing behavior analysis
+- Funnel conversion analysis
+- Customer segmentation
+- Interactive dashboards in Tableau or Power BI
+- Business insights and recommendations
 
 ## Project Status
 
-| Component | Status |
-|---|---|
-| KPI Definitions | Completed - Draft |
-| Data Dictionary | Completed - Draft |
-| Schema Design | Completed - Draft |
-| 10,000-row Dataset Generator | Pending |
-| Synthetic Dataset | Pending |
-| Data Validation | Pending |
-| Cohort Retention Analysis | Pending |
-| Funnel Analysis | Pending |
-| Power BI Dashboard | Pending |
+**Task 1: Completed**
+
+- KPI Definitions
+- Data Dictionary & Schema Design
+- Synthetic Dataset Generation
+- Data Quality Validation
+
+**Next Phase:** Exploratory Data Analysis and Customer Retention Analysis.
 
 ---
 
-## Conclusion
-
-Parts 1 and 2 establish the analytical foundation for the Paper Trail Books Customer Retention & Cohort Analytics project.
-
-The KPI framework standardizes how business performance will be measured, while the data dictionary and schema define the structure, meaning, and quality requirements of the data.
-
-These documents will guide the development of the synthetic dataset and ensure that subsequent analysis is consistent, interpretable, and aligned with the business objectives.
-
----
-
-**Project:** Paper Trail Books Customer Retention & Cohort Analytics  
-**Task:** Internship Task 1 - Parts 1 & 2  
-**Domain:** Data Analytics | Marketing Analytics | Product Analytics
+*This project is developed as part of a data analytics internship assignment for Paper Trail Books. The dataset is synthetic and created for analytical and educational purposes.*
