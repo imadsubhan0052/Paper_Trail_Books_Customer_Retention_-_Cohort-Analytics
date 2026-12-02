@@ -1,7 +1,7 @@
 # Paper Trail Books
 ## Customer Retention & Cohort Analytics
 
-### Internship Weak 1 | Task1
+### Internship Weak 1 | Task1 & 2
 
 ---
 
@@ -153,6 +153,42 @@ The Python script includes validation checks to ensure:
 - Net revenue is calculated after discounts.
 - Output data is sorted by event timestamp.
 
+
+## Task 2: Cohort and Funnel SQL Analysis
+
+In this task I uses SQLite to analyze customer retention, purchasing
+behavior, and conversion funnel performance.
+
+### Analyses
+
+- Monthly customer cohort retention
+- Funnel conversion by acquisition channel
+- High vs Low retention cohort comparison
+- Best and worst cohort identification using SQL window functions
+
+### SQL Concepts
+
+- Common Table Expressions (CTEs)
+- CASE statements
+- Aggregations
+- DISTINCT counts
+- Date functions
+- JOINs
+- Window functions (RANK)
+- NULL handling with COALESCE and NULLIF
+
+### Results
+
+SQL queries and sample outputs are available in:
+
+- queries/
+- outputs/
+
+### Database
+
+The generated CSV dataset is imported into SQLite
+and stored in database/paper_trail_books.db.
+
 ## Tools & Technologies
 
 - Python
@@ -173,9 +209,19 @@ Paper-Trail-Books/
 ├── generate_paper_trail_dataset.py
 ├── paper_trail_books_analytics.csv
 │
-├── KPI_Definitions.md
-├── Data_Dictionary.md
-│
+├── KPI_&_DataModel_Definitions.md
+├── Paper_trail_book_DB
+|     └── Paper_trail_book.db
+├── SQL_Queries
+│     └── 01_cohort_retention.sql
+|     └── 02_funnel_conversion.sql    
+|     └── best_&_worst_retention.sql
+|     └── 03_segment_comparison.sql
+├── Outputs
+|     └── cohort_retention.md
+|     └── funnel_conversion.md
+|     └── segment_comparison.md
+|
 └── requirements.txt
 ```
 
@@ -225,10 +271,7 @@ The dataset can then be imported into Python, SQL, Tableau, or Power BI for furt
 
 - Exploratory Data Analysis (EDA)
 - SQL-based business analysis
-- Customer cohort retention analysis
 - Revenue and purchasing behavior analysis
-- Funnel conversion analysis
-- Customer segmentation
 - Interactive dashboards in Tableau or Power BI
 - Business insights and recommendations
 
