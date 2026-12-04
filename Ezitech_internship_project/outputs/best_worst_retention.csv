@@ -1,0 +1,9 @@
+cohort_month,cohort_size,month_one_customers,month_one_retention_pct,retention_segment,best_rank,worst_rank
+2025-07-01,92,54,58.7,High Retention Group,1,8
+2025-03-01,87,49,56.32,High Retention Group,2,7
+2025-05-01,90,49,54.44,High Retention Group,3,6
+2025-01-01,88,41,46.59,High Retention Group,4,5
+2025-04-01,70,16,22.86,Low Retention Group,5,4
+2025-06-01,104,21,20.19,Low Retention Group,6,3
+2025-08-01,88,17,19.32,Low Retention Group,7,2
+2025-02-01,81,12,14.81,Low Retention Group,8,1

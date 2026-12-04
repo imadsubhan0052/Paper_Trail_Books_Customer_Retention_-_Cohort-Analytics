@@ -1,0 +1,6 @@
+acquisition_channel,website_visits,product_views,cart_sessions,checkout_sessions,purchase_sessions,visit_to_product_view_pct,product_to_cart_pct,cart_to_checkout_pct,checkout_to_purchase_pct,overall_conversion_pct
+Email,397,364,315,281,258,91.69,86.54,89.21,91.81,64.99
+Social Media,454,419,363,314,293,92.29,86.63,86.5,93.31,64.54
+Paid Ads,510,467,406,356,326,91.57,86.94,87.68,91.57,63.92
+Organic Search,794,744,624,528,488,93.7,83.87,84.62,92.42,61.46
+Referral,331,297,254,216,201,89.73,85.52,85.04,93.06,60.73
